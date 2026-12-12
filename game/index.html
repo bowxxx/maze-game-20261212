@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEBLOOM — Maze of the Sunken Garden</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>TIDEBLOOM</h1>
+        <p>Maze of the Sunken Garden</p>
+      </div>
+    </div>
+    <section id="hud" aria-label="Run status">
+      <div class="stat"><span>LEVEL</span><strong id="hud-level">1 / 5</strong></div>
+      <div class="stat hot"><span>TIME</span><strong id="hud-time">0:00.0</strong></div>
+      <div class="stat"><span>MOVES</span><strong id="hud-moves">0</strong></div>
+      <div class="stat pearl"><span>SUN PEARLS</span><strong id="hud-pearls">0 / 2</strong></div>
+      <div class="stat"><span>SCORE</span><strong id="hud-score">0</strong></div>
+    </section>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="920" height="560" aria-label="Tidebloom maze board"></canvas>
+      <div id="banner" hidden></div>
+    </div>
+
+    <aside id="side">
+      <div class="panel" id="objective-panel">
+        <h2 id="level-name">1 · Coral Steps</h2>
+        <p id="objective">Find every Sun Pearl, then escape through the golden Tide Gate.</p>
+        <div id="gate-state">TIDE GATE SEALED — pearls needed</div>
+      </div>
+
+      <div class="panel" id="map-panel">
+        <div class="panel-head">
+          <h2>EXPLORED MAP</h2>
+          <span id="map-pct">0% charted</span>
+        </div>
+        <canvas id="minimap" width="300" height="148" aria-label="Explored map that fills as you go"></canvas>
+        <p class="hint">The map fills as you explore. Gold = exit · pink = pearl · red = warden.</p>
+      </div>
+
+      <div class="panel" id="controls-panel">
+        <h2>HOW TO PLAY</h2>
+        <ul>
+          <li><b>WASD / Arrows</b> swim through the maze</li>
+          <li><b>Mouse click</b> chart a route and auto-swim</li>
+          <li><b>Shift</b> dash · <b>Space</b> chalk mark</li>
+          <li><b>H</b> hint thread (3) · <b>R</b> restart · <b>P</b> pause</li>
+        </ul>
+        <div class="buttons">
+          <button id="btn-hint" type="button">Hint thread</button>
+          <button id="btn-restart" type="button">Restart level</button>
+          <button id="btn-sound" type="button">Sound: on</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <footer id="ticker">
+    <span id="ticker-text">Collect the Sun Pearls to unseal the golden exit. Tide gates breathe open and shut — time your crossing. Wardens cost you +5 seconds.</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
